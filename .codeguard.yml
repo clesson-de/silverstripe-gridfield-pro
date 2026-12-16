@@ -1,0 +1,5 @@
+checks:
+  forbidden_files:
+    # Keep the tracked IDE ignore file; exclude only this harmless file.
+    exclude:
+      - .idea/.gitignore
