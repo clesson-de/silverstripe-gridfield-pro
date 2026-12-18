@@ -1,0 +1,43 @@
+es:
+  Clesson\Silverstripe\Forms\GridField\GridFieldSearch:
+    PLACEHOLDER: 'Buscar en {fields}'
+    FIELD_LIST: '{fields} y {last}'
+    CLEAR: 'Borrar la búsqueda'
+  Clesson\Silverstripe\Forms\GridField\GridField_CharFilter:
+    LABEL: 'Inicial'
+    ALL: 'Todas'
+  Clesson\Silverstripe\Constants\GridFieldToolbarLayout:
+    LEFT: 'Izquierda'
+    RIGHT: 'Derecha'
+    CONTENT: 'Ancho del contenido'
+    GROW: 'Ancho flexible'
+    FULL: 'Ancho completo'
+  Clesson\Silverstripe\Forms\GridField\GridFieldToolbar:
+    LABEL: 'Controles de la lista'
+  Clesson\Silverstripe\Forms\GridField\GridFieldActionMenu:
+    ACTIONS: 'Acciones'
+    ERROR: 'La acción ha fallado. Inténtelo de nuevo.'
+  Clesson\Silverstripe\Forms\GridField\GridFieldMenuExportButton:
+    EXPORT: 'Exportar a CSV'
+  Clesson\Silverstripe\Forms\GridField\GridFieldRecordDates:
+    CREATED: 'Creado'
+    MODIFIED: 'Modificado'
+    MODIFIED_AT_TIME: 'Modificado a las {time}'
+  Clesson\Silverstripe\Forms\GridField\GridFieldAddNewDropdown:
+    NEW: 'Nuevo'
+  Clesson\Silverstripe\Forms\GridField\GridFieldAddExistingSelect:
+    ERROR: 'No se ha podido cargar o vincular el registro. Inténtelo de nuevo.'
+    LOADING: 'Cargando...'
+    NO_RESULTS: 'No se han encontrado registros coincidentes.'
+    MIN_LENGTH: 'Introduzca al menos dos caracteres para buscar.'
+    LINK: 'Vincular un registro existente'
+  Clesson\Silverstripe\Forms\GridField\GridFieldCalendar:
+    BUTTON_TEXT_MULTI_MONTH: '3 meses'
+    BUTTON_TEXT_TODAY: 'Hoy'
+    BUTTON_TEXT_MONTH: 'Mes'
+    BUTTON_TEXT_WEEK: 'Semana'
+    BUTTON_TEXT_DAY: 'Día'
+    BUTTON_TEXT_LIST: 'Lista'
+    BUTTON_TEXT_RELOAD: 'Actualizar'
+  Clesson\Silverstripe\Forms\GridField\GridFieldToggleAction:
+    TOGGLED_FEEDBACK: 'El valor {columnTitle} se ha modificado.'

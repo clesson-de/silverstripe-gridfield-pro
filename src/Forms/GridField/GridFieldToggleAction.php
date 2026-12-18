@@ -1,5 +1,7 @@
 <?php
 
+declare(strict_types=1);
+
 namespace Clesson\Silverstripe\Forms\GridField;
 
 use SilverStripe\Control\Controller;
@@ -9,6 +11,7 @@ use SilverStripe\Forms\GridField\GridField_ActionProvider;
 use SilverStripe\Forms\GridField\GridField_ColumnProvider;
 use SilverStripe\Forms\GridField\GridField_FormAction;
 use SilverStripe\ORM\DataObject;
+use SilverStripe\ORM\FieldType\DBHTMLText;
 
 /**
  * This class is a GridField component that toggles the value of a Boolean column.
@@ -25,15 +28,18 @@ use SilverStripe\ORM\DataObject;
 class GridFieldToggleAction extends AbstractGridFieldComponent implements GridField_ColumnProvider, GridField_ActionProvider
 {
 
+    /**
+     * Name of the form action that toggles the value.
+     */
     public const ACTION_NAME = 'toggle_action';
 
     /**
-     * @var string
+     * Argument value that sets the column to true.
      */
     public const ACTIVATE = 'activate';
 
     /**
-     * @var string
+     * Argument value that sets the column to false.
      */
     public const DEACTIVATE = 'deactivate';
 
@@ -76,6 +82,12 @@ class GridFieldToggleAction extends AbstractGridFieldComponent implements GridFi
         $this->unique = $unique;
     }
 
+    /**
+     * Defines whether only one record of the list may be active at a time.
+     *
+     * @param bool $unique
+     * @return $this
+     */
     public function setUnique(bool $unique): GridFieldToggleAction
     {
         $this->unique = $unique;
@@ -87,7 +99,7 @@ class GridFieldToggleAction extends AbstractGridFieldComponent implements GridFi
      * @param $columns
      * @return void
      */
-    public function augmentColumns($gridField, &$columns)
+    public function augmentColumns($gridField, &$columns): void
     {
         if (!in_array($this->columnName, $columns)) {
             $columns[] = $this->columnName;
@@ -97,7 +109,7 @@ class GridFieldToggleAction extends AbstractGridFieldComponent implements GridFi
     /**
      * @inheritdoc
      */
-    public function getColumnsHandled($gridField)
+    public function getColumnsHandled($gridField): array
     {
         return [
             $this->columnName
@@ -108,9 +120,9 @@ class GridFieldToggleAction extends AbstractGridFieldComponent implements GridFi
      * @param $gridField
      * @param $record
      * @param $columnName
-     * @return string
+     * @return DBHTMLText|string
      */
-    public function getColumnContent($gridField, $record, $columnName)
+    public function getColumnContent($gridField, $record, $columnName): DBHTMLText|string
     {
         if (!$record->canEdit()) {
             return '';
@@ -150,7 +162,7 @@ class GridFieldToggleAction extends AbstractGridFieldComponent implements GridFi
      * @param $columnName
      * @return string[]
      */
-    public function getColumnAttributes($gridField, $record, $columnName)
+    public function getColumnAttributes($gridField, $record, $columnName): array
     {
         return [
             'class' => 'grid-field-toggle-boolean'
@@ -162,21 +174,21 @@ class GridFieldToggleAction extends AbstractGridFieldComponent implements GridFi
      * @param $columnName
      * @return array
      */
-    public function getColumnMetadata($gridField, $columnName)
+    public function getColumnMetadata($gridField, $columnName): array
     {
         if ($columnName === $this->columnName) {
             return [
                 'title' => $this->columnTitle
             ];
         }
-        return parent::getColumnMetadata($gridField, $columnName);
+        return [];
     }
 
     /**
      * @param $gridField
      * @return string[]
      */
-    public function getActions($gridField)
+    public function getActions($gridField): array
     {
         return [self::ACTION_NAME];
     }
@@ -188,7 +200,7 @@ class GridFieldToggleAction extends AbstractGridFieldComponent implements GridFi
      * @param $data
      * @return void
      */
-    public function handleAction(GridField $gridField, $actionName, $arguments, $data)
+    public function handleAction(GridField $gridField, $actionName, $arguments, $data): void
     {
         if ($actionName === self::ACTION_NAME) {
             $recordID = $arguments['record_id'];
@@ -214,7 +226,11 @@ class GridFieldToggleAction extends AbstractGridFieldComponent implements GridFi
             if ($manipulated) {
                 Controller::curr()->getResponse()
                     ->setStatusCode(200)
-                    ->addHeader('X-Status', _t(__CLASS__ . '.TOGGLED_FEEDBACK', 'The value {columnTitle} has been changed.', ['columnTitle' => $this->columnTitle]));
+                    ->addHeader('X-Status', rawurlencode(_t(
+                        __CLASS__ . '.TOGGLED_FEEDBACK',
+                        'The value {columnTitle} has been changed.',
+                        ['columnTitle' => $this->columnTitle]
+                    )));
             }
         }
     }

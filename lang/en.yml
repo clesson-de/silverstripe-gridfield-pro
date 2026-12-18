@@ -31,3 +31,13 @@ en:
     NO_RESULTS: 'No matching records found.'
     MIN_LENGTH: 'Enter at least two characters to search.'
     LINK: 'Link existing'
+  Clesson\Silverstripe\Forms\GridField\GridFieldCalendar:
+    BUTTON_TEXT_MULTI_MONTH: '3 months'
+    BUTTON_TEXT_TODAY: 'Today'
+    BUTTON_TEXT_MONTH: 'Month'
+    BUTTON_TEXT_WEEK: 'Week'
+    BUTTON_TEXT_DAY: 'Day'
+    BUTTON_TEXT_LIST: 'List'
+    BUTTON_TEXT_RELOAD: 'Reload'
+  Clesson\Silverstripe\Forms\GridField\GridFieldToggleAction:
+    TOGGLED_FEEDBACK: 'The value {columnTitle} has been changed.'

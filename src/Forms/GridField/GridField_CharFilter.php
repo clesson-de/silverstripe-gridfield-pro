@@ -1,5 +1,7 @@
 <?php
 
+declare(strict_types=1);
+
 namespace Clesson\Silverstripe\Forms\GridField;
 
 use SilverStripe\Forms\FieldList;
@@ -39,6 +41,9 @@ use SilverStripe\View\Requirements;
 class GridField_CharFilter extends AbstractGridFieldComponent implements GridField_HTMLProvider, GridField_ActionProvider, GridField_DataManipulator
 {
 
+    /**
+     * Name of the form action that selects or resets a character.
+     */
     public const ACTION_NAME = 'char_filter';
 
     /**
@@ -211,7 +216,7 @@ class GridField_CharFilter extends AbstractGridFieldComponent implements GridFie
      */
     protected function defaultChars(): array
     {
-        return $this->enumerateChars('a-z|0-9');;
+        return $this->enumerateChars('a-z|0-9');
     }
 
     /**
@@ -279,7 +284,7 @@ class GridField_CharFilter extends AbstractGridFieldComponent implements GridFie
      * @param $gridField
      * @return string[]
      */
-    public function getActions($gridField)
+    public function getActions($gridField): array
     {
         return [self::ACTION_NAME];
     }
@@ -291,7 +296,7 @@ class GridField_CharFilter extends AbstractGridFieldComponent implements GridFie
     {
         if ($actionName === self::ACTION_NAME) {
             if (isset($arguments['char'])) {
-                $this->setSelectedChar($arguments['char']);
+                $this->setSelectedChar((string)$arguments['char']);
                 $paginator = $gridField->getConfig()->getComponentByType(GridFieldPaginator::class);
                 $paginator?->handleAction($gridField, 'paginate', 1, $data);
             }

@@ -1,0 +1,43 @@
+it:
+  Clesson\Silverstripe\Forms\GridField\GridFieldSearch:
+    PLACEHOLDER: 'Cerca in {fields}'
+    FIELD_LIST: '{fields} e {last}'
+    CLEAR: 'Cancella ricerca'
+  Clesson\Silverstripe\Forms\GridField\GridField_CharFilter:
+    LABEL: 'Iniziale'
+    ALL: 'Tutte'
+  Clesson\Silverstripe\Constants\GridFieldToolbarLayout:
+    LEFT: 'Sinistra'
+    RIGHT: 'Destra'
+    CONTENT: 'Larghezza del contenuto'
+    GROW: 'Larghezza flessibile'
+    FULL: 'Larghezza intera'
+  Clesson\Silverstripe\Forms\GridField\GridFieldToolbar:
+    LABEL: 'Controlli dell’elenco'
+  Clesson\Silverstripe\Forms\GridField\GridFieldActionMenu:
+    ACTIONS: 'Azioni'
+    ERROR: 'L’azione non è riuscita. Riprovare.'
+  Clesson\Silverstripe\Forms\GridField\GridFieldMenuExportButton:
+    EXPORT: 'Esporta in CSV'
+  Clesson\Silverstripe\Forms\GridField\GridFieldRecordDates:
+    CREATED: 'Creato'
+    MODIFIED: 'Modificato'
+    MODIFIED_AT_TIME: 'Modificato alle {time}'
+  Clesson\Silverstripe\Forms\GridField\GridFieldAddNewDropdown:
+    NEW: 'Nuovo'
+  Clesson\Silverstripe\Forms\GridField\GridFieldAddExistingSelect:
+    ERROR: 'Impossibile caricare o collegare il record. Riprovare.'
+    LOADING: 'Caricamento in corso...'
+    NO_RESULTS: 'Nessun record corrispondente trovato.'
+    MIN_LENGTH: 'Inserire almeno due caratteri per avviare la ricerca.'
+    LINK: 'Collega un record esistente'
+  Clesson\Silverstripe\Forms\GridField\GridFieldCalendar:
+    BUTTON_TEXT_MULTI_MONTH: '3 mesi'
+    BUTTON_TEXT_TODAY: 'Oggi'
+    BUTTON_TEXT_MONTH: 'Mese'
+    BUTTON_TEXT_WEEK: 'Settimana'
+    BUTTON_TEXT_DAY: 'Giorno'
+    BUTTON_TEXT_LIST: 'Elenco'
+    BUTTON_TEXT_RELOAD: 'Ricarica'
+  Clesson\Silverstripe\Forms\GridField\GridFieldToggleAction:
+    TOGGLED_FEEDBACK: 'Il valore {columnTitle} è stato modificato.'

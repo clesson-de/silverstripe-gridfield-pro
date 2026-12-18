@@ -18,17 +18,16 @@ yarn.lock
 # IDE & OS
 .idea/
 .vscode/
-*.DS_Store
-Thumbs.db
 
 # Logs
 *.log
-
-
-# Operating-system metadata
-desktop.ini
 
 # Installation and build output
 /public/
 /.phpunit.cache/
 .phpunit.result.cache
+
+# Operating-system metadata
+.DS_Store
+Thumbs.db
+desktop.ini

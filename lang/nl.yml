@@ -1,0 +1,43 @@
+nl:
+  Clesson\Silverstripe\Forms\GridField\GridFieldSearch:
+    PLACEHOLDER: 'Zoeken in {fields}'
+    FIELD_LIST: '{fields} en {last}'
+    CLEAR: 'Zoekopdracht wissen'
+  Clesson\Silverstripe\Forms\GridField\GridField_CharFilter:
+    LABEL: 'Beginletter'
+    ALL: 'Alle'
+  Clesson\Silverstripe\Constants\GridFieldToolbarLayout:
+    LEFT: 'Links'
+    RIGHT: 'Rechts'
+    CONTENT: 'Breedte van de inhoud'
+    GROW: 'Flexibele breedte'
+    FULL: 'Volledige breedte'
+  Clesson\Silverstripe\Forms\GridField\GridFieldToolbar:
+    LABEL: 'Lijstbediening'
+  Clesson\Silverstripe\Forms\GridField\GridFieldActionMenu:
+    ACTIONS: 'Acties'
+    ERROR: 'De actie is mislukt. Probeer het opnieuw.'
+  Clesson\Silverstripe\Forms\GridField\GridFieldMenuExportButton:
+    EXPORT: 'Exporteren als CSV'
+  Clesson\Silverstripe\Forms\GridField\GridFieldRecordDates:
+    CREATED: 'Aangemaakt'
+    MODIFIED: 'Gewijzigd'
+    MODIFIED_AT_TIME: 'Gewijzigd om {time}'
+  Clesson\Silverstripe\Forms\GridField\GridFieldAddNewDropdown:
+    NEW: 'Nieuw'
+  Clesson\Silverstripe\Forms\GridField\GridFieldAddExistingSelect:
+    ERROR: 'Het record kon niet worden geladen of gekoppeld. Probeer het opnieuw.'
+    LOADING: 'Laden...'
+    NO_RESULTS: 'Geen overeenkomende records gevonden.'
+    MIN_LENGTH: 'Voer minimaal twee tekens in om te zoeken.'
+    LINK: 'Bestaand record koppelen'
+  Clesson\Silverstripe\Forms\GridField\GridFieldCalendar:
+    BUTTON_TEXT_MULTI_MONTH: '3 maanden'
+    BUTTON_TEXT_TODAY: 'Vandaag'
+    BUTTON_TEXT_MONTH: 'Maand'
+    BUTTON_TEXT_WEEK: 'Week'
+    BUTTON_TEXT_DAY: 'Dag'
+    BUTTON_TEXT_LIST: 'Lijst'
+    BUTTON_TEXT_RELOAD: 'Vernieuwen'
+  Clesson\Silverstripe\Forms\GridField\GridFieldToggleAction:
+    TOGGLED_FEEDBACK: 'De waarde {columnTitle} is gewijzigd.'

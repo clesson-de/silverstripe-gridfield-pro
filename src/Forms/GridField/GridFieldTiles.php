@@ -1,5 +1,7 @@
 <?php
 
+declare(strict_types=1);
+
 namespace Clesson\Silverstripe\Forms\GridField;
 
 use SilverStripe\Control\Controller;
@@ -91,7 +93,7 @@ class GridFieldTiles implements GridField_HTMLProvider
         $this->setTargetFragment($targetFragment);
         $this->setTileRenderer($tileRenderer);
         $this->setTileWidth($tileWidth);
-        $this->setTileWidth($tileHeight);
+        $this->setTileHeight($tileHeight);
         $this->setTileGap($tileGap);
     }
 

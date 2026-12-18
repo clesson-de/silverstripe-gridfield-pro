@@ -1,8 +1,9 @@
 <?php
 
+declare(strict_types=1);
+
 namespace Clesson\Silverstripe\Forms\GridField;
 
-use DateTime;
 use SilverStripe\Control\Controller;
 use SilverStripe\Control\Director;
 use SilverStripe\Control\HTTPResponse;
@@ -29,7 +30,7 @@ class GridFieldCalendar implements GridField_HTMLProvider, GridField_URLHandler
     /**
      * Monthly view with a grid for each day
      */
-    public const VIEW_DAYGRIDMONTH = 'dayGridMonth'; //	Monatsansicht mit einem Raster für jeden Tag.
+    public const VIEW_DAYGRIDMONTH = 'dayGridMonth';
 
     /**
      * Weekly view in grid format (all day).
@@ -130,8 +131,10 @@ class GridFieldCalendar implements GridField_HTMLProvider, GridField_URLHandler
     ];
 
     /**
+     * Creates the calendar for a fragment. Without a locale the current i18n locale is used.
      *
      * @param string $targetFragment
+     * @param string $locale
      */
     public function __construct(string $targetFragment = 'before', string $locale = '')
     {
@@ -144,7 +147,7 @@ class GridFieldCalendar implements GridField_HTMLProvider, GridField_URLHandler
      * @param mixed $titleFormat
      * @return $this
      */
-    public function setTitleFormat(mixed $titleFormat)
+    public function setTitleFormat(mixed $titleFormat): static
     {
         $this->_titleFormat = $titleFormat;
         return $this;
@@ -164,7 +167,7 @@ class GridFieldCalendar implements GridField_HTMLProvider, GridField_URLHandler
      * @param mixed $startDateFormat
      * @return $this
      */
-    public function setStartDateFormat(mixed $startDateFormat)
+    public function setStartDateFormat(mixed $startDateFormat): static
     {
         $this->_startDateFormat = $startDateFormat;
         return $this;
@@ -184,7 +187,7 @@ class GridFieldCalendar implements GridField_HTMLProvider, GridField_URLHandler
      * @param mixed $endDateFormat
      * @return $this
      */
-    public function setEndDateFormat(mixed $endDateFormat)
+    public function setEndDateFormat(mixed $endDateFormat): static
     {
         $this->_endDateFormat = $endDateFormat;
         return $this;
@@ -204,7 +207,7 @@ class GridFieldCalendar implements GridField_HTMLProvider, GridField_URLHandler
      * @param mixed $fullDayFormat
      * @return $this
      */
-    public function setFullDayFormat(mixed $fullDayFormat)
+    public function setFullDayFormat(mixed $fullDayFormat): static
     {
         $this->_fullDayFormat = $fullDayFormat;
         return $this;
@@ -224,7 +227,7 @@ class GridFieldCalendar implements GridField_HTMLProvider, GridField_URLHandler
      * @param mixed $colorFormat
      * @return $this
      */
-    public function setColorFormat(mixed $colorFormat)
+    public function setColorFormat(mixed $colorFormat): static
     {
         $this->_colorFormat = $colorFormat;
         return $this;
@@ -308,7 +311,7 @@ class GridFieldCalendar implements GridField_HTMLProvider, GridField_URLHandler
      * @param string $targetFragment
      * @return $this
      */
-    public function setTargetFragment(string $targetFragment)
+    public function setTargetFragment(string $targetFragment): static
     {
         $this->_targetFragment = $targetFragment;
         return $this;
@@ -351,12 +354,12 @@ class GridFieldCalendar implements GridField_HTMLProvider, GridField_URLHandler
             'options' => (object)[
                 'initialView' => $this->getInitialView(),
                 'initialDate' => $this->getInitialDate($gridField),
-                'locale' => 'de', //$this->getLocale(),
+                'locale' => str_replace('_', '-', $this->getLocale()),
                 'contentHeight' => $this->getContentHeight() === 0 ? 'auto' : $this->getContentHeight(),
                 'headerToolbar' => (object)[
-                    'left' => 'prev,next today', // Buttons für vorherigen/nächsten Monat und "Heute"
-                    'center' => 'title', // Titel des aktuellen Zeitraums
-                    'right' => 'reloadButton multiMonth,dayGridMonth,timeGridWeek,timeGridDay', // Buttons für verschiedene Ansichten
+                    'left' => 'prev,next today', // Buttons for previous/next period and "today"
+                    'center' => 'title', // Title of the current period
+                    'right' => 'reloadButton multiMonth,dayGridMonth,timeGridWeek,timeGridDay', // Buttons for the available views
                 ],
                 'buttonText' => (object)[
                     'multiMonth' => _t(__CLASS__ . '.BUTTON_TEXT_MULTI_MONTH', '3 months'),
@@ -495,7 +498,7 @@ class GridFieldCalendar implements GridField_HTMLProvider, GridField_URLHandler
         // Attention! If you pass the name of a property that is called “Date”, for example, then the is_callable()
         // check is positive!!! Therefore the double check for is_string and is_callable takes place!
         if (!is_string($format) && is_callable($format)) {
-            return $format($record);
+            return (string)$format($record);
         }
         if ($record->hasField($format)) {
             $dbObject = $record->dbObject($format);
@@ -508,7 +511,7 @@ class GridFieldCalendar implements GridField_HTMLProvider, GridField_URLHandler
             } else if ($dbObject) {
                 return (string)$dbObject;
             }
-            return $record->$format;
+            return (string)$record->$format;
         }
         return (string)$format;
     }

@@ -1,51 +1,59 @@
 {
-  "name": "clesson-de/silverstripe-gridfield-pro",
-  "description": "Extra GridField components for Silverstripe CMS: toggle actions, searchable add-existing select, action menu, toolbar and search.",
-  "type": "silverstripe-vendormodule",
-  "keywords": [
-    "silverstripe",
-    "cms",
-    "gridfield",
-    "admin",
-    "components"
-  ],
-  "homepage": "https://github.com/clesson-de/silverstripe-gridfield-pro",
-  "license": "BSD-3-Clause",
-  "authors": [
-    {
-      "name": "Kai Feldmaier",
-      "email": "kai.feldmaier@clesson.de",
-      "homepage": "https://clesson.de"
-    }
-  ],
-  "support": {
-    "issues": "https://github.com/clesson-de/silverstripe-gridfield-pro/issues",
-    "source": "https://github.com/clesson-de/silverstripe-gridfield-pro",
-    "docs": "https://github.com/clesson-de/silverstripe-gridfield-pro/tree/main/docs"
-  },
-  "require": {
-    "php": "^8.5",
-    "silverstripe/framework": "^6"
-  },
-  "require-dev": {
-    "clesson-de/silverstripe-codeguard": "^0.0.3"
-  },
-  "autoload": {
-    "psr-4": {
-      "Clesson\\Silverstripe\\": "src/"
-    }
-  },
-  "extra": {
-    "expose": [
-      "client/dist"
-    ]
-  },
-  "config": {
-    "allow-plugins": {
-      "composer/installers": true,
-      "silverstripe/vendor-plugin": true
-    }
-  },
-  "minimum-stability": "dev",
-  "prefer-stable": true
+    "name": "clesson-de/silverstripe-gridfield-pro",
+    "description": "Extra GridField components for Silverstripe CMS: toggle actions, searchable add-existing select, action menu, toolbar and search.",
+    "type": "silverstripe-vendormodule",
+    "keywords": [
+        "silverstripe",
+        "cms",
+        "gridfield",
+        "admin",
+        "components"
+    ],
+    "homepage": "https://github.com/clesson-de/silverstripe-gridfield-pro",
+    "license": "BSD-3-Clause",
+    "authors": [
+        {
+            "name": "Kai Feldmaier",
+            "email": "kai.feldmaier@clesson.de",
+            "homepage": "https://clesson.de"
+        }
+    ],
+    "support": {
+        "issues": "https://github.com/clesson-de/silverstripe-gridfield-pro/issues",
+        "source": "https://github.com/clesson-de/silverstripe-gridfield-pro",
+        "docs": "https://github.com/clesson-de/silverstripe-gridfield-pro/tree/main/docs"
+    },
+    "require": {
+        "php": "^8.5",
+        "silverstripe/framework": "^6"
+    },
+    "require-dev": {
+        "clesson-de/silverstripe-codeguard": "^0.0.3",
+        "phpunit/phpunit": "^11",
+        "silverstripe/sqlite3": "^4"
+    },
+    "autoload": {
+        "psr-4": {
+            "Clesson\\Silverstripe\\": "src/"
+        }
+    },
+    "autoload-dev": {
+        "psr-4": {
+            "Clesson\\Silverstripe\\Tests\\GridFieldPro\\": "tests/"
+        }
+    },
+    "extra": {
+        "expose": [
+            "client/dist"
+        ]
+    },
+    "config": {
+        "allow-plugins": {
+            "composer/installers": true,
+            "silverstripe/vendor-plugin": true,
+            "silverstripe/recipe-plugin": true
+        }
+    },
+    "minimum-stability": "dev",
+    "prefer-stable": true
 }

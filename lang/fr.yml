@@ -1,0 +1,43 @@
+fr:
+  Clesson\Silverstripe\Forms\GridField\GridFieldSearch:
+    PLACEHOLDER: 'Rechercher dans {fields}'
+    FIELD_LIST: '{fields} et {last}'
+    CLEAR: 'Effacer la recherche'
+  Clesson\Silverstripe\Forms\GridField\GridField_CharFilter:
+    LABEL: 'Initiale'
+    ALL: 'Toutes'
+  Clesson\Silverstripe\Constants\GridFieldToolbarLayout:
+    LEFT: 'Gauche'
+    RIGHT: 'Droite'
+    CONTENT: 'Largeur du contenu'
+    GROW: 'Largeur flexible'
+    FULL: 'Pleine largeur'
+  Clesson\Silverstripe\Forms\GridField\GridFieldToolbar:
+    LABEL: 'Commandes de la liste'
+  Clesson\Silverstripe\Forms\GridField\GridFieldActionMenu:
+    ACTIONS: 'Actions'
+    ERROR: 'L’action a échoué. Veuillez réessayer.'
+  Clesson\Silverstripe\Forms\GridField\GridFieldMenuExportButton:
+    EXPORT: 'Exporter en CSV'
+  Clesson\Silverstripe\Forms\GridField\GridFieldRecordDates:
+    CREATED: 'Créé'
+    MODIFIED: 'Modifié'
+    MODIFIED_AT_TIME: 'Modifié à {time}'
+  Clesson\Silverstripe\Forms\GridField\GridFieldAddNewDropdown:
+    NEW: 'Nouveau'
+  Clesson\Silverstripe\Forms\GridField\GridFieldAddExistingSelect:
+    ERROR: 'L’enregistrement n’a pas pu être chargé ou associé. Veuillez réessayer.'
+    LOADING: 'Chargement...'
+    NO_RESULTS: 'Aucun enregistrement correspondant.'
+    MIN_LENGTH: 'Saisissez au moins deux caractères pour lancer la recherche.'
+    LINK: 'Associer un enregistrement existant'
+  Clesson\Silverstripe\Forms\GridField\GridFieldCalendar:
+    BUTTON_TEXT_MULTI_MONTH: '3 mois'
+    BUTTON_TEXT_TODAY: 'Aujourd’hui'
+    BUTTON_TEXT_MONTH: 'Mois'
+    BUTTON_TEXT_WEEK: 'Semaine'
+    BUTTON_TEXT_DAY: 'Jour'
+    BUTTON_TEXT_LIST: 'Liste'
+    BUTTON_TEXT_RELOAD: 'Actualiser'
+  Clesson\Silverstripe\Forms\GridField\GridFieldToggleAction:
+    TOGGLED_FEEDBACK: 'La valeur {columnTitle} a été modifiée.'

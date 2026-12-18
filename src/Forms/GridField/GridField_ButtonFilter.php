@@ -1,5 +1,7 @@
 <?php
 
+declare(strict_types=1);
+
 namespace Clesson\Silverstripe\Forms\GridField;
 
 use SilverStripe\Forms\FieldList;
@@ -26,10 +28,10 @@ use SilverStripe\View\SSViewer;
  *
  * // Create an instance of the ButtonFilter component
  * $component = new GridField_ButtonFilter("before", "Name", [
- *  "person" => _t(__CLASS__.".Person", "Person"),
- *  "company" => _t(__CLASS__.".Company", "Company"),
- *  "organisation" => _t(__CLASS__.".Organisation", "Organisation"),
- *  "club" => _t(__CLASS__.".Club", "Club"),
+ *  "person" => _t(__CLASS__ . '.PERSON', "Person"),
+ *  "company" => _t(__CLASS__ . '.COMPANY', "Company"),
+ *  "organisation" => _t(__CLASS__ . '.ORGANISATION', "Organisation"),
+ *  "club" => _t(__CLASS__ . '.CLUB', "Club"),
  * ]);
  *
  * // add the component to the GridField config
@@ -42,6 +44,9 @@ use SilverStripe\View\SSViewer;
 class GridField_ButtonFilter extends AbstractGridFieldComponent implements GridField_HTMLProvider, GridField_DataManipulator, GridField_ActionProvider
 {
 
+    /**
+     * Prefix of the action name, completed by a hash of the filtered property.
+     */
     public const ACTION_NAME_PREFIX = 'button_filter';
 
     /**
@@ -197,7 +202,7 @@ class GridField_ButtonFilter extends AbstractGridFieldComponent implements GridF
     /**
      * @inheritDoc
      */
-    public function getHTMLFragments($gridField)
+    public function getHTMLFragments($gridField): array
     {
         $selectedValues = $this->resolveStateValues($gridField);
         $fields = new FieldList();
@@ -241,7 +246,7 @@ class GridField_ButtonFilter extends AbstractGridFieldComponent implements GridF
      * @param GridField $gridField
      * @return string[]
      */
-    public function getActions($gridField)
+    public function getActions($gridField): array
     {
         return [$this->getActionName()];
     }
