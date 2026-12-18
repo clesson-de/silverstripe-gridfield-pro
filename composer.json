@@ -1,13 +1,16 @@
 {
   "name": "clesson-de/silverstripe-gridfield-pro",
-  "description": "The Silverstripe GridField Pro Package offers a collection of PHP classes and extensions that make working with GridFields in Silverstripe CMS more convenient.",
+  "description": "Extra GridField components for Silverstripe CMS: toggle actions, searchable add-existing select, action menu, toolbar and search.",
   "type": "silverstripe-vendormodule",
-  "license": "BSD-3-Clause",
   "keywords": [
     "silverstripe",
+    "cms",
     "gridfield",
-    "form"
+    "admin",
+    "components"
   ],
+  "homepage": "https://github.com/clesson-de/silverstripe-gridfield-pro",
+  "license": "BSD-3-Clause",
   "authors": [
     {
       "name": "Kai Feldmaier",
@@ -15,9 +18,17 @@
       "homepage": "https://clesson.de"
     }
   ],
+  "support": {
+    "issues": "https://github.com/clesson-de/silverstripe-gridfield-pro/issues",
+    "source": "https://github.com/clesson-de/silverstripe-gridfield-pro",
+    "docs": "https://github.com/clesson-de/silverstripe-gridfield-pro/tree/main/docs"
+  },
   "require": {
     "php": "^8.5",
     "silverstripe/framework": "^6"
+  },
+  "require-dev": {
+    "clesson-de/silverstripe-codeguard": "^0.0.3"
   },
   "autoload": {
     "psr-4": {
@@ -29,15 +40,12 @@
       "client/dist"
     ]
   },
-  "prefer-stable": true,
-  "minimum-stability": "dev",
-  "require-dev": {
-    "clesson-de/silverstripe-codeguard": "^0.0.3"
-  },
   "config": {
     "allow-plugins": {
       "composer/installers": true,
       "silverstripe/vendor-plugin": true
     }
-  }
+  },
+  "minimum-stability": "dev",
+  "prefer-stable": true
 }
