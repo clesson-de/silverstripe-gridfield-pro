@@ -4,3 +4,5 @@ Name: gridfield-pro-extensions
 SilverStripe\Forms\GridField\GridField:
   extensions:
     gridfield-pro-readonly: Clesson\Silverstripe\Extensions\GridFieldToolbarReadonlyExtension
+  default_readonly_components:
+    - Clesson\Silverstripe\Forms\GridField\GridFieldTabLoader

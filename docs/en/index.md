@@ -27,6 +27,14 @@ See [the README](../../README.md#toolbar-free-text-search) and
 [toolbar integration](toolbar.md#free-text-search-in-a-toolbar-slot) for setup,
 localized placeholders and configuration examples.
 
+Rows loaded with their tab
+-------------------
+
+Add `GridFieldTabLoader::create()` to the configuration of a list in a tab that is hidden at first.
+Its rows are requested when the tab is opened. Opened records and exports work on the complete list,
+unlike with the core `GridFieldLazyLoader`.
+See the [README](../../README.md#rows-loaded-with-their-tab) for details.
+
 Combined record dates
 -------------------
 

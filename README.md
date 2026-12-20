@@ -9,10 +9,11 @@ This module provides a number of useful grid field components:
 * `GridFieldToolbar` - responsive left/right groups, named slots and full-width rows
 * `GridFieldActionMenu` - native GridField actions, navigation and downloads in one menu
 * `GridFieldSearch` - buttonless free-text filtering submitted explicitly with Enter
+* `GridFieldTabLoader` - loads the rows of a list only when its tab is opened
 
 ## Installation
 ```bash
-composer require clesson-de/silverstripe-gridfield-pro:^1
+composer require clesson-de/silverstripe-gridfield-pro:^2
 ```
 
 Then run:
@@ -117,6 +118,21 @@ Terms are limited to 200 characters. Each submitted search resets a present
 `GridFieldPaginator` to page one. Other filter/sort state is preserved; unrelated
 GridFields and URL parameters are not changed. The previous automatic-search
 configuration and `setAutomaticSearch()` API have been removed.
+
+## Rows loaded with their tab
+
+`GridFieldTabLoader` keeps the rows out of the CMS form until the tab with the list is opened.
+Use it for lists in tabs that are hidden at first; a list in the first tab only needs an additional request.
+
+```php
+use Clesson\Silverstripe\Forms\GridField\GridFieldTabLoader;
+
+$config->addComponent(GridFieldTabLoader::create());
+```
+
+It replaces the core `GridFieldLazyLoader`. The core component also empties the list when a record is
+opened or an export is downloaded, which disables the previous and next buttons of the record.
+`GridFieldTabLoader` returns the complete list for every request to the GridField itself.
 
 ## Combined record dates
 
